@@ -1,11 +1,69 @@
+/* Apple-inspired Starting Weight Widget */
+
 .starting-weight-widget {
-    background: #fff;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
-    margin: 10px;
-    font-family: 'Courier New', monospace;
-    text-align: center;
+  background: var(--bg-primary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  margin: var(--spacing-md);
+  font-family: inherit;
+  text-align: center;
+  transition: all var(--transition-base);
 }
 
-/* Add more styles as needed */
+.starting-weight-widget:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.starting-weight-widget h3 {
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+}
+
+.starting-weight-widget input {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 200px;
+  transition: all var(--transition-fast);
+  margin-bottom: var(--spacing-md);
+}
+
+.starting-weight-widget input:focus {
+  outline: none;
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.starting-weight-widget button {
+  padding: 0.875rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--apple-blue);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.3);
+  font-family: inherit;
+}
+
+.starting-weight-widget button:hover {
+  background: #0051D5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+}
+
+.starting-weight-widget button:active {
+  transform: translateY(0);
+}

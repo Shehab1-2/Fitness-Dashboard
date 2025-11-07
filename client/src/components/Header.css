@@ -1,24 +1,20 @@
-/* src/components/Header.css */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Apple-inspired Header Design */
 
 :root {
-  --primary: #6366f1;
-  --primary-dark: #4f46e5;
-  --secondary: #10b981;
-  --dark: #111827;
-  --light: #f9fafb;
-  --gray: #94a3b8;
-  --header-height: 70px;
+  --header-height: 66px;
 }
 
 .header {
   height: var(--header-height);
-  background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   position: sticky;
   top: 0;
   z-index: 1000;
-  font-family: 'Poppins', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
 }
 
 .header-container {
@@ -27,7 +23,7 @@
   align-items: center;
   height: 100%;
   padding: 0 1.5rem;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
@@ -37,14 +33,13 @@
 }
 
 .logo {
-  font-size: 1.75rem;
+  font-size: 1.375rem;
   font-weight: 700;
-  color: var(--light);
-  background: linear-gradient(to right, var(--primary), var(--secondary));
+  background: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-teal) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
 }
 
 /* Desktop Navigation */
@@ -57,39 +52,25 @@
 .nav-links {
   display: flex;
   height: 100%;
+  gap: 0.25rem;
 }
 
 .nav-link {
   display: flex;
   align-items: center;
   height: 100%;
-  padding: 0 1.25rem;
-  color: var(--light);
+  padding: 0 1rem;
+  color: var(--text-primary);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   text-decoration: none;
-  transition: background-color 0.2s;
-  position: relative;
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm);
 }
 
 .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 3px;
-  background: linear-gradient(to right, var(--primary), var(--secondary));
-  transition: width 0.3s, left 0.3s;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-  left: 0;
+  color: var(--apple-blue);
+  background-color: rgba(0, 122, 255, 0.05);
 }
 
 /* Features Dropdown */
@@ -104,20 +85,27 @@
   display: flex;
   align-items: center;
   height: 100%;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
   background: none;
   border: none;
-  color: var(--light);
+  color: var(--text-primary);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   cursor: pointer;
-  font-family: 'Poppins', sans-serif;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm);
+}
+
+.features-button:hover {
+  color: var(--apple-blue);
+  background-color: rgba(0, 122, 255, 0.05);
 }
 
 .dropdown-icon {
   font-size: 0.7rem;
   margin-left: 0.5rem;
-  transition: transform 0.3s;
+  transition: transform var(--transition-base);
 }
 
 .features-dropdown:hover .dropdown-icon {
@@ -126,16 +114,18 @@
 
 .dropdown-content {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 8px);
   left: -200px;
   width: 650px;
-  background-color: #1a1f2c;
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  transform: translateY(-10px);
+  transition: all var(--transition-base);
   overflow: hidden;
   z-index: 1000;
 }
@@ -149,84 +139,76 @@
 .dropdown-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  padding: 1.25rem;
-  gap: 1rem;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-sm);
 }
 
 .feature-item {
   display: flex;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  cursor: pointer;
 }
 
 .feature-item:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-secondary);
 }
 
 .feature-icon {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  border-radius: 0.5rem;
-  background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-teal) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 1rem;
+  margin-right: var(--spacing-md);
+  box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2);
 }
 
 .workout-icon::before,
 .nutrition-icon::before,
 .tracking-icon::before,
 .community-icon::before {
-  content: '';
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  font-size: 1.25rem;
 }
 
 .workout-icon::before {
   content: '💪';
-  font-size: 1.25rem;
 }
 
 .nutrition-icon::before {
   content: '🥗';
-  font-size: 1.25rem;
 }
 
 .tracking-icon::before {
   content: '📊';
-  font-size: 1.25rem;
 }
 
 .community-icon::before {
   content: '👥';
-  font-size: 1.25rem;
 }
 
 .feature-text h4 {
-  color: var(--light);
-  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
   font-weight: 600;
   margin: 0 0 0.25rem;
 }
 
 .feature-text p {
-  color: var(--gray);
-  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .dropdown-footer {
-  background-color: rgba(0, 0, 0, 0.15);
-  padding: 1.25rem;
-  margin-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--border-light);
 }
 
 .footer-content {
@@ -236,74 +218,76 @@
 }
 
 .footer-content h4 {
-  color: var(--light);
-  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
   font-weight: 600;
   margin: 0 0 0.25rem;
 }
 
 .footer-content p {
-  color: var(--gray);
-  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
   margin: 0;
 }
 
 .start-now {
-  padding: 0.5rem 1rem;
-  background: linear-gradient(to right, var(--primary), var(--secondary));
+  padding: 0.625rem 1.25rem;
+  background: var(--apple-blue);
   color: white;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-md);
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
 }
 
 .start-now:hover {
+  background: #0051D5;
   transform: translateY(-2px);
-  box-shadow: 0 5px 10px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 6px 16px rgba(0, 122, 255, 0.4);
 }
 
 /* Auth Buttons */
 .auth-buttons {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--spacing-sm);
   align-items: center;
-  margin-left: 1.5rem;
+  margin-left: var(--spacing-xl);
 }
 
 .login-button,
 .signup-button {
-  padding: 0.6rem 1.25rem;
-  border-radius: 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  font-family: 'Poppins', sans-serif;
+  padding: 0.5rem 1.125rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: all var(--transition-base);
 }
 
 .login-button {
   background: transparent;
-  color: var(--light);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
 }
 
 .login-button:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
+  background: var(--bg-secondary);
 }
 
 .signup-button {
-  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  background: var(--apple-blue);
   color: white;
   border: none;
-  box-shadow: 0 4px 6px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
 }
 
 .signup-button:hover {
+  background: #0051D5;
   transform: translateY(-2px);
-  box-shadow: 0 7px 10px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 6px 16px rgba(0, 122, 255, 0.4);
 }
 
 /* Mobile Menu Button */
@@ -328,8 +312,9 @@
   display: block;
   height: 2px;
   width: 100%;
-  background-color: var(--light);
-  transition: transform 0.3s, opacity 0.3s;
+  background-color: var(--text-primary);
+  transition: all var(--transition-base);
+  border-radius: 2px;
 }
 
 .burger.active span:nth-child(1) {
@@ -351,11 +336,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #0f172a;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
   z-index: 999;
-  padding: 1.5rem;
+  padding: var(--spacing-xl);
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform var(--transition-base);
   overflow-y: auto;
 }
 
@@ -369,12 +355,12 @@
 }
 
 .mobile-nav-link {
-  padding: 1rem 0;
-  color: var(--light);
+  padding: var(--spacing-md) 0;
+  color: var(--text-primary);
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1.0625rem;
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-light);
 }
 
 /* Mobile Dropdown */
@@ -387,20 +373,20 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 1rem 0;
+  padding: var(--spacing-md) 0;
   background: none;
   border: none;
-  color: var(--light);
+  color: var(--text-primary);
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1.0625rem;
   text-align: left;
   cursor: pointer;
-  font-family: 'Poppins', sans-serif;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: inherit;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .mobile-dropdown-icon {
-  transition: transform 0.3s;
+  transition: transform var(--transition-base);
 }
 
 .mobile-dropdown-icon.open {
@@ -409,7 +395,7 @@
 
 .mobile-dropdown-content {
   display: none;
-  padding: 0.5rem 0 0.5rem 1rem;
+  padding: var(--spacing-sm) 0 var(--spacing-sm) var(--spacing-md);
 }
 
 .mobile-dropdown-content.open {
@@ -419,63 +405,65 @@
 .mobile-feature-item {
   display: flex;
   align-items: flex-start;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .mobile-feature-icon {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  border-radius: 0.4rem;
-  background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-teal) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 0.75rem;
+  margin-right: var(--spacing-md);
 }
 
 .mobile-feature-text h4 {
-  color: var(--light);
-  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
   font-weight: 600;
   margin: 0 0 0.25rem;
 }
 
 .mobile-feature-text p {
-  color: var(--gray);
-  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .mobile-auth-buttons {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-2xl);
 }
 
 .mobile-button {
-  padding: 0.75rem;
-  border-radius: 0.35rem;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   width: 100%;
-  font-family: 'Poppins', sans-serif;
+  font-family: inherit;
   cursor: pointer;
+  transition: all var(--transition-base);
 }
 
 .mobile-button.login {
   background: transparent;
-  color: var(--light);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
 }
 
 .mobile-button.signup {
-  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  background: var(--apple-blue);
   color: white;
   border: none;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
 }
 
 /* Responsive Styles */
@@ -500,8 +488,8 @@
   .header-container {
     padding: 0 1rem;
   }
-  
+
   .logo {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 }

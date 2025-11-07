@@ -1,28 +1,43 @@
+/* Apple-inspired Daily Check-In Widget */
+
 .daily-check-in-widget {
-    background: #fff;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
-    margin: 10px;
-    font-family: 'Courier New', monospace;
-    text-align: center;
+  background: var(--bg-primary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  margin: var(--spacing-md);
+  font-family: inherit;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.daily-check-in-widget:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
 .daily-check-in-widget button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 25px;
-    background-image: linear-gradient(to right, #88898a, #a9c8f2);
-    color: rgb(0, 0, 0);
-    font-size: 1em;
-    cursor: pointer;
-    outline: none;
-    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  padding: 0.875rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--apple-blue);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.3);
+  font-family: inherit;
 }
 
 .daily-check-in-widget button:hover {
-    background-image: linear-gradient(to right, #50b2f0, #2e7cdb);
-    transform: translateY(-2px);
-    box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+  background: #0051D5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
 }
 
+.daily-check-in-widget button:active {
+  transform: translateY(0);
+}
